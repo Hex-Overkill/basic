@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  {% for p in products %}
+  <div class="bg-gray-800 rounded-xl p-4 shadow">
+    <img src="/static/uploads/{{ p.image }}" class="h-48 w-full object-cover rounded">
+    <h2 class="text-lg font-bold mt-2">{{ p.name }}</h2>
+    <p class="text-primary font-bold">${{ p.price }}</p>
+    <a href="https://wa.me/23280401927?text=I want {{ p.name }}"
+       class="block mt-3 text-center bg-primary text-black py-2 rounded">
+       WhatsApp
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
